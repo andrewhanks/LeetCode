@@ -40,5 +40,28 @@ class Question_2370_Longest_Ideal_Subsequence {
             }
             return ans
         }
+
+        fun longestIdealStringAnotherSolution(s: String, k: Int): Int {
+            val len = s.length
+            val dp = IntArray(len) { 1 }
+            val prev = IntArray(26) { -1 }
+            var ans = 0
+            for (i in 0..len - 1) {
+                val min = max((s[i] - 'a') - k, 0)
+                val max = min((s[i] - 'a') + k, 25)
+                var maxLen = 0
+                for (j in min..max) {
+                    if (prev[j] == -1) {
+                        continue
+                    }
+                    maxLen = max(maxLen, dp[prev[j]] + 1)
+                }
+                dp[i] = max(maxLen, 1)
+                ans = max(ans, dp[i])
+                // println("dp = ${dp.contentToString()}")
+                prev[s[i] - 'a'] = i
+            }
+            return ans
+        }
     }
 }
