@@ -79,5 +79,41 @@ class Question_1559_Detect_Cycles_in_2D_Grid {
             }
             return false
         }
+
+        fun containsCycleAnotherSolution(grid: Array<CharArray>): Boolean {
+            val m = grid.size
+            val n = grid[0].size
+            val visited = Array(m) { BooleanArray(n) { false } }
+            val dirs = arrayOf(intArrayOf(0, 1), intArrayOf(0, -1), intArrayOf(1, 0), intArrayOf(-1, 0))
+            for (i in 0..m - 1) {
+                for (j in 0..n - 1) {
+                    if (visited[i][j]) {
+                        continue
+                    }
+                    val queue: Queue<IntArray> = LinkedList() // x, y, dir to (x,y)
+                    queue.add(intArrayOf(i, j, -1))
+                    visited[i][j] = true
+                    while (!queue.isEmpty()) {
+                        val item = queue.remove()
+                        for (k in 0..3) {
+                            if ((item[2] == 0 && k == 1) || (item[2] == 1 && k == 0) || (item[2] == 2 && k == 3) || (item[2] == 3 && k == 2)) {
+                                continue
+                            }
+                            val x = item[0] + dirs[k][0]
+                            val y = item[1] + dirs[k][1]
+                            if (x < 0 || y < 0 || x >= m || y >= n || grid[item[0]][item[1]] != grid[x][y]) {
+                                continue
+                            }
+                            if (visited[x][y]) {
+                                return true
+                            }
+                            queue.add(intArrayOf(x, y, k))
+                            visited[x][y] = true
+                        }
+                    }
+                }
+            }
+            return false
+        }
     }
 }
