@@ -31,5 +31,35 @@ class Question_2311_Longest_Binary_Subsequence_Less_Than_or_Equal_to_K {
             }
             return ans
         }
+
+        fun longestSubsequenceAnotherSolution(s: String, k: Int): Int {
+            val target = StringBuilder("")
+            var temp = k
+            while (temp != 0) {
+                target.append(temp % 2)
+                temp = temp / 2
+            }
+            target.reverse()
+            if (s.length < target.length) {
+                return s.length
+            }
+            var ans = 0
+            if (target.toString() > s.substring(s.length - target.length, s.length - 1)) {
+                ans = target.length
+            } else {
+                ans = target.length - 1
+            }
+            return ans + countLeadingZeros(s, s.length - target.length)
+        }
+
+        fun countLeadingZeros(s: String, index: Int): Int {
+            var ret = 0
+            for (i in 0..index - 1) {
+                if (s[i] == '0') {
+                    ret++
+                }
+            }
+            return ret
+        }
     }
 }
