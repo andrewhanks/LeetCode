@@ -39,5 +39,22 @@ class Question_2576_Find_the_Maximum_Number_of_Marked_Indices {
             }
             return ans
         }
+
+        fun maxNumOfMarkedIndicesFromHalfDirectly(nums: IntArray): Int {
+            nums.sort()
+            var ans = 0
+            var i = nums.size - 1
+            var j = (nums.size - 1) / 2
+            while (i >= (nums.size - 1) / 2 + 1 && j >= 0) {
+                if (nums[i] >= nums[j] * 2) {
+                    ans = ans + 2
+                    i--
+                    j--
+                } else {
+                    j--
+                }
+            }
+            return ans
+        }
     }
 }
